@@ -121,7 +121,56 @@ async function receiptPut(x){let db=await receiptDB();return new Promise((ok,no)
 async function receiptAll(){let db=await receiptDB();return new Promise((ok,no)=>{let r=db.transaction("files").objectStore("files").getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function receiptDelete(id){let db=await receiptDB();return new Promise((ok,no)=>{let t=db.transaction("files","readwrite");t.objectStore("files").delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 async function renderReceipts(){try{let a=await receiptAll();$("#receiptList").innerHTML=a.map(x=>'<div class="card"><b>'+esc(x.desc||x.name)+'</b><p>'+esc(T(x.truck))+' • '+esc(x.date)+' • '+esc(x.name)+'</p>'+(x.type.startsWith("image/")?'<img class="receipt" src="'+URL.createObjectURL(x.blob)+'">':'')+'<button data-receipt-del="'+x.id+'" class="danger">Excluir</button></div>').join("")||'<p class="muted">Nenhum comprovante salvo.</p>';$$("[data-receipt-del]").forEach(b=>b.onclick=async()=>{if(confirm("Excluir comprovante?")){await receiptDelete(b.dataset.receiptDel);renderReceipts()}})}catch{$("#receiptList").textContent="Armazenamento de comprovantes indisponível neste navegador."}}
-function renderFuel(){let a=[...D.fuel].sort((x,y)=>y.date.localeCompare(x.date));$("#fuelList").innerHTML=a.map(x=>'<div class="card"><div class="row"><b>'+T(x.truck)+' • '+x.date+'</b><b>'+M(x.liters*x.price)+'</b></div><p>'+N(x.km).toLocaleString("pt-BR")+' km • '+x.liters+' L • '+M(x.price)+'/L • '+(x.full?"Tanque cheio":"Parcial")+'</p><p>'+esc(x.note)+'</p><button class="danger" data-del="fuel" data-id="'+x.id+'">Excluir</button></div>').join("")||'<p class="muted">Nenhum abastecimento registrado.</p>'}
+function renderFuel(){
+ const root=$("#fuelList");
+ const oldTruck=$("#fuelFilterTruck")?.value||"all";
+ const oldMonth=$("#fuelFilterMonth")?.value||"";
+ const all=[...D.fuel].sort((a,b)=>b.date.localeCompare(a.date));
+ const list=all.filter(x=>
+  (oldTruck==="all"||x.truck===oldTruck)&&
+  (!oldMonth||x.date.startsWith(oldMonth))
+ );
+ const liters=list.reduce((s,x)=>s+N(x.liters),0);
+ const total=list.reduce((s,x)=>s+N(x.liters)*N(x.price),0);
+
+ root.innerHTML=`
+ <div class="grid">
+  <div class="field">
+   <label>Filtrar caminhão</label>
+   <select id="fuelFilterTruck">
+    <option value="all">Todos</option>
+    <option value="iveco">Iveco</option>
+    <option value="daf">DAF</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Filtrar mês</label>
+   <input id="fuelFilterMonth" type="month">
+  </div>
+ </div>
+ <div class="card">
+  <b>Resumo dos abastecimentos</b>
+  <p>Total de litros: ${liters.toLocaleString("pt-BR")} L</p>
+  <p>Total gasto: ${M(total)}</p>
+  <p>Registros: ${list.length}</p>
+ </div>
+ ${list.map(x=>`
+  <div class="card">
+   <div class="row">
+    <b>${T(x.truck)} • ${x.date}</b>
+    <b>${M(x.liters*x.price)}</b>
+   </div>
+   <p>${N(x.km).toLocaleString("pt-BR")} km • ${x.liters} L • ${M(x.price)}/L</p>
+   <p>${esc(x.note)}</p>
+   <button class="danger" data-del="fuel" data-id="${x.id}">Excluir</button>
+  </div>
+ `).join("")||'<p class="muted">Nenhum abastecimento encontrado.</p>'}
+ `;
+ $("#fuelFilterTruck").value=oldTruck;
+ $("#fuelFilterMonth").value=oldMonth;
+ $("#fuelFilterTruck").onchange=renderFuel;
+ $("#fuelFilterMonth").onchange=renderFuel;
+}
 function renderMaint(){let types={motor:"Óleo do motor",cambio:"Óleo do câmbio",diferencial:"Óleo do diferencial",outra:"Outra"};let status=[];["iveco","daf"].forEach(tr=>["motor","cambio","diferencial"].forEach(tp=>{let a=D.maint.filter(x=>x.truck===tr&&x.type===tp).sort((x,y)=>y.km-x.km);let last=a[0],interval=last?.interval||defaults(tr,tp),km=currentKm(tr);if(last&&interval){let left=last.km+interval-km;status.push('<div class="card"><b>'+T(tr)+' — '+types[tp]+'</b><p>Última troca: '+last.km.toLocaleString("pt-BR")+' km • Atual: '+km.toLocaleString("pt-BR")+' km</p><b class="'+(left<=0?"late":left<3000?"warn":"ok")+'">'+(left<=0?"VENCIDA":("Faltam "+left.toLocaleString("pt-BR")+" km"))+'</b></div>')}else status.push('<div class="card"><b>'+T(tr)+' — '+types[tp]+'</b><p class="muted">Cadastre a última troca para ativar o alerta.</p></div>')}));$("#maintStatus").innerHTML=status.join("");$("#maintList").innerHTML=[...D.maint].sort((x,y)=>y.date.localeCompare(x.date)).map(x=>'<div class="card"><b>'+T(x.truck)+' — '+types[x.type]+'</b><p>'+x.date+' • '+x.km.toLocaleString("pt-BR")+' km • '+M(x.cost)+' • Intervalo '+x.interval.toLocaleString("pt-BR")+' km</p><p>'+esc(x.note)+'</p><button class="danger" data-del="maint" data-id="'+x.id+'">Excluir</button></div>').join("")||'<p class="muted">Nenhuma manutenção registrada.</p>'}
 function renderTires(){let a=D.tires;$("#eventTire").innerHTML=a.map(x=>'<option value="'+x.id+'">'+T(x.truck)+' — '+esc(x.position)+'</option>').join("");$("#tireList").innerHTML=a.map(x=>'<div class="card"><b>'+T(x.truck)+' — '+esc(x.position)+'</b><p>'+esc(x.brand)+' • Instalado em '+x.date+' • KM '+x.km.toLocaleString("pt-BR")+' • Vida prevista '+x.life.toLocaleString("pt-BR")+' km • Recapagens: '+x.recaps+'</p><button class="danger" data-del="tires" data-id="'+x.id+'">Excluir</button></div>').join("")||'<p class="muted">Nenhum pneu cadastrado.</p>';$("#eventList").innerHTML=[...D.events].sort((x,y)=>y.date.localeCompare(x.date)).map(x=>{let t=a.find(t=>t.id===x.tireId);return '<div class="card"><b>'+esc(x.type)+' — '+esc(t?.position||"Pneu")+'</b><p>'+x.date+' • KM '+x.km.toLocaleString("pt-BR")+' • '+M(x.cost)+' • '+esc(x.note)+'</p><button class="danger" data-del="events" data-id="'+x.id+'">Excluir</button></div>'}).join("")||'<p class="muted">Nenhum evento registrado.</p>'}
 function renderDocs(){let now=today();$("#docList").innerHTML=[...D.docs].sort((x,y)=>x.due.localeCompare(y.due)).map(x=>{let days=Math.ceil((new Date(x.due+"T12:00:00")-new Date(now+"T12:00:00"))/86400000);return '<div class="card"><div class="row"><b>'+esc(x.type)+' — '+T(x.truck)+'</b><b class="'+(x.paid?"ok":days<0?"late":days<=30?"warn":"")+'">'+(x.paid?"Pago":days<0?"Vencido":days<=30?"Vence em "+days+" dias":"Em dia")+'</b></div><p>Vencimento: '+x.due+' • '+M(x.value)+' • '+esc(x.note)+'</p><button data-paid="'+x.id+'">'+(x.paid?"Marcar pendente":"Marcar pago")+'</button> <button class="danger" data-del="docs" data-id="'+x.id+'">Excluir</button></div>'}).join("")||'<p class="muted">Nenhum vencimento cadastrado.</p>';$$("[data-paid]").forEach(b=>b.onclick=()=>{let x=D.docs.find(x=>x.id===b.dataset.paid);x.paid=!x.paid;save("docs",D.docs);render()})}function getIvecoCommissionIncome(){
