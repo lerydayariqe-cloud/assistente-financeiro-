@@ -225,13 +225,95 @@ function totals(list){return list.reduce((a,t)=>{const c=calc(t);a.freight+=num(
 
 function fixedFor(truck,month){return fixed.filter(x=>(x.truckId==="both"||x.truckId===truck||truck==="all")&&(!x.month||x.month===month)).reduce((a,x)=>a+num(x.amount),0)}
 
-function renderHome(){const list=filtered(trips,$("#homeTruck").value,$("#homeMonth").value);const a=totals(list);const fx=fixedFor($("#homeTruck").value,$("#homeMonth").value);$("#homeKpis").innerHTML=kpi("Fretes brutos",money(a.freight))+kpi("Custos de diesel",money(a.diesel))+kpi("Comissões",money(a.commission))+kpi("Resultado após despesas fixas",money(a.profit-fx));$("#recent").innerHTML=[...list].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map(tripCard).join("")||'<p class="muted">Nenhuma viagem neste período.</p>'}
+function fleetCostsFor(truck,month){
+  const read=k=>{
+    try{return JSON.parse(localStorage.getItem(k)||"[]")}
+    catch(e){return []}
+  };
+  const match=x=>
+    (truck==="all"||x.truck===truck)&&
+    (!month||String(x.date||"").startsWith(month));
+  const maint=read("rhd_maint_v1").filter(match)
+    .reduce((s,x)=>s+num(x.cost),0);
+  const tires=read("rhd_tires_v1").filter(match)
+    .reduce((s,x)=>s+num(x.cost),0);
+  const events=read("rhd_tire_events_v1").filter(match)
+    .reduce((s,x)=>s+num(x.cost),0);
+  return maint+tires+events;
+}
+
+function fleetCostsSafe(truck,month){
+  const read=k=>{
+    try{return JSON.parse(localStorage.getItem(k)||"[]")}
+    catch(e){return []}
+  };
+  const maint=read("rhd_maint_v1");
+  const tires=read("rhd_tires_v1");
+  const events=read("rhd_tire_events_v1");
+  const match=x=>(truck==="all"||x.truck===truck)&&
+    (!month||String(x.date||"").startsWith(month));
+  const a=maint.filter(match).reduce((s,x)=>s+num(x.cost),0);
+  const b=tires.filter(match).reduce((s,x)=>s+num(x.cost),0);
+  const c=events.filter(x=>{
+    const tire=tires.find(t=>String(t.id)===String(x.tireId));
+    return tire&&(truck==="all"||tire.truck===truck)&&
+      (!month||String(x.date||"").startsWith(month));
+  }).reduce((s,x)=>s+num(x.cost),0);
+  return a+b+c;
+}
+
+
+function renderHome(){
+ const truck=$("#homeTruck").value;
+ const month=$("#homeMonth").value;
+ const list=filtered(trips,truck,month);
+ const a=totals(list);
+ const fx=fixedFor(truck,month);
+ const fc=fleetCostsSafe(truck,month);
+ $("#homeKpis").innerHTML=
+ kpi("Fretes brutos",money(a.freight))+
+ kpi("Custos de diesel",money(a.diesel))+
+ kpi("Comissões",money(a.commission))+
+ kpi("Despesas fixas",money(fx))+
+ kpi("Manutenção e pneus",money(fc))+
+ kpi("Resultado após despesas",money(a.profit-fx-fc));
+ $("#recent").innerHTML=[...list]
+ .sort((a,b)=>(b.date||"").localeCompare(a.date||""))
+ .slice(0,5).map(tripCard).join("")||
+ '<p class="muted">Nenhuma viagem neste período.</p>';
+}
+
 
 function renderTrips(){let l=filtered(trips,$("#listTruck").value,$("#listMonth").value).sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("#tripList").innerHTML=l.map(tripCard).join("")||'<p class="muted">Nenhuma viagem encontrada.</p>'}
 
 function renderFixed(){$("#fixedList").innerHTML=fixed.map((x,i)=>`<div class="trip"><b>${escapeHtml(x.description)}</b> • ${truckName(x.truckId)}<p>${x.category} — ${money(x.amount)}/mês</p><button class="danger" data-fixed-delete="${i}">Excluir</button></div>`).join("")||'<p class="muted">Nenhuma despesa fixa cadastrada.</p>'}
 
-function renderReport(){const truck=$("#reportTruck").value,month=$("#reportMonth").value,l=filtered(trips,truck,month),a=totals(l),fx=fixedFor(truck,month);$("#reportContent").innerHTML=`<div class="kpis">${kpi("Faturamento",money(a.freight))}${kpi("Diesel",money(a.diesel))}${kpi("Pedágios",money(a.tolls))}${kpi("Outras despesas",money(a.other))}${kpi("Comissões",money(a.commission))}${kpi("Despesas fixas",money(fx))}${kpi("Quilômetros",a.km.toLocaleString("pt-BR"))}${kpi("Litros gastos",a.liters.toLocaleString("pt-BR"))}${kpi("Média geral",a.liters&&a.km?(a.km/a.liters).toFixed(2).replace(".",",")+" km/L":"—")}${kpi("Resultado estimado",money(a.profit-fx))}</div><p class="muted">Resultado estimado = fretes − diesel − pedágios − outras despesas − comissão − despesas fixas cadastradas.</p><h3>Viagens do período</h3>${l.map(tripCard).join("")||'<p class="muted">Sem viagens neste mês.</p>'}`}
+
+function renderReport(){
+ const truck=$("#reportTruck").value;
+ const month=$("#reportMonth").value;
+ const l=filtered(trips,truck,month);
+ const a=totals(l);
+ const fx=fixedFor(truck,month);
+ const fc=fleetCostsSafe(truck,month);
+ $("#reportContent").innerHTML=
+ `<div class="kpis">
+ ${kpi("Faturamento",money(a.freight))}
+ ${kpi("Diesel",money(a.diesel))}
+ ${kpi("Pedágios",money(a.tolls))}
+ ${kpi("Outras despesas",money(a.other))}
+ ${kpi("Comissões",money(a.commission))}
+ ${kpi("Despesas fixas",money(fx))}
+ ${kpi("Manutenção e pneus",money(fc))}
+ ${kpi("Quilômetros",a.km.toLocaleString("pt-BR"))}
+ ${kpi("Litros gastos",a.liters.toLocaleString("pt-BR"))}
+ ${kpi("Média geral",a.liters&&a.km?(a.km/a.liters).toFixed(2).replace(".",",")+" km/L":"—")}
+ ${kpi("Resultado estimado",money(a.profit-fx-fc))}
+ </div>
+ <p class="muted">Resultado estimado = fretes − diesel − pedágios − outras despesas − comissão − despesas fixas − manutenção e pneus.</p>
+ <h3>Viagens do período</h3>
+ ${l.map(tripCard).join("")||'<p class="muted">Sem viagens neste mês.</p>'}`;
+}
 
 function render(){renderHome();renderTrips();renderFixed();renderReport()}
 
