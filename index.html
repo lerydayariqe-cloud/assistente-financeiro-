@@ -1,340 +1,337 @@
+
 <!doctype html>
-
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
 <meta name="theme-color" content="#203b56">
-
 <link rel="manifest" href="manifest.json">
-
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-
 <title>RHD Transportes — Controle Financeiro</title>
-
 <style>
-
 :root{--navy:#203b56;--blue:#315c80;--bg:#f1f4f7;--line:#dce3e9;--ink:#17212b;--muted:#687684;--green:#167347;--red:#b42318}
-
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-
-header{background:var(--navy);color:white;padding:22px 18px 18px}header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#d9e5ef}
-
-main{max-width:1000px;margin:auto;padding:14px}.nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:var(--bg);z-index:3}
-
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:22px 18px 18px}
+header h1{font-size:23px;margin:0 0 5px}
+header p{margin:0;color:#d9e5ef}
+main{max-width:1000px;margin:auto;padding:14px}
+.nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:var(--bg);z-index:3}
 button,.btn{border:0;border-radius:12px;padding:12px 15px;background:#e0e8ef;color:var(--navy);font-weight:650;font-size:15px;cursor:pointer;white-space:nowrap}
-
-button.active,.primary{background:var(--navy);color:white}.danger{background:#fee4e2;color:var(--red)}.success{background:#d9f3e5;color:#145b38}
-
+button.active,.primary{background:var(--navy);color:white}
+.danger{background:#fee4e2;color:var(--red)}
 .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 1px 2px #13283a08}
-
-h2{font-size:21px;margin:0 0 14px}h3{font-size:17px;margin:0 0 10px}
-
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field label{display:block;font-size:14px;color:var(--muted);font-weight:600;margin:0 0 6px}
-
-input,select,textarea{width:100%;min-width:0;border:1px solid #cbd5df;border-radius:11px;background:white;padding:12px;font:16px inherit;color:var(--ink);outline-color:#477da8}
-
-textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{background:#f7f9fb;border:1px solid var(--line);border-radius:13px;padding:12px}.kpi small{display:block;color:var(--muted);margin-bottom:5px}.kpi strong{font-size:20px;overflow-wrap:anywhere}
-
-.hidden{display:none!important}.trip{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.triptop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);font-size:14px}.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#e8eef4;color:var(--navy);font-size:12px;font-weight:700}
-
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
-
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+.field label{display:block;font-size:14px;color:var(--muted);font-weight:600;margin:0 0 6px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #cbd5df;border-radius:11px;background:white;padding:12px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#f7f9fb;border:1px solid var(--line);border-radius:13px;padding:12px}
+.kpi small{display:block;color:var(--muted);margin-bottom:5px}
+.kpi strong{font-size:19px;overflow-wrap:anywhere}
+.kpi button{width:100%;text-align:left;padding:0;background:transparent;color:inherit;white-space:normal}
+.kpi button strong{display:block;margin-top:5px}
+.hidden{display:none!important}
+.trip{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}
+.triptop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#e8eef4;color:var(--navy);font-size:12px;font-weight:700}
 .notice{background:#fff7df;border:1px solid #f2d58c;border-radius:12px;padding:12px;font-size:14px;line-height:1.45}
-
 footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
-
-@media(min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{gap:15px}}
-
-@media(max-width:420px){main{padding:10px}.panel{padding:14px}.grid{gap:10px}.kpi strong{font-size:18px}}
-
+.modal{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modalbox{background:white;border-radius:18px 18px 12px 12px;padding:18px;width:100%;max-width:700px;max-height:85vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{gap:15px}.modal{align-items:center}}
+@media(max-width:420px){main{padding:10px}.panel{padding:14px}.grid{gap:10px}.kpi strong{font-size:17px}}
 </style>
-
 </head>
-
 <body>
-
 <header><h1>🚛 RHD Transportes</h1><p>Controle financeiro • Iveco e DAF XF 480</p></header>
-
 <main>
-
 <nav class="nav" aria-label="Navegação">
-
-<button class="active" data-tab="home">Painel</button><button data-tab="trips">Viagens</button><button data-tab="new">Novo frete</button><button data-tab="fixed">Despesas fixas</button><button data-tab="report">Relatórios</button><button data-tab="backup">Backup</button>
-<a class="btn" href="frota.html" style="text-decoration:none">Frota / Despesas Pessoais — Leandro</a>
+<button class="active" data-tab="home">Painel</button>
+<button data-tab="trips">Viagens</button>
+<button data-tab="new">Novo frete</button>
+<button data-tab="fixed">Despesas fixas</button>
+<button data-tab="report">Relatórios</button>
+<button data-tab="backup">Backup</button>
+<a class="btn" href="frota.html" style="text-decoration:none">Frota / Despesas Pessoais</a>
 </nav>
+
 <section id="home" class="tab">
-
-<div class="panel"><h2>Resumo do mês</h2>
-
-<div class="grid">
-
+<div class="panel"><h2>Resumo do mês</h2><div class="grid">
 <div class="field"><label>Mês</label><input id="homeMonth" type="month"></div>
-
 <div class="field"><label>Caminhão</label><select id="homeTruck"><option value="all">Todos</option><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option></select></div>
-
 </div></div>
-
-<div class="panel"><div class="kpis" id="homeKpis"></div></div>
-
+<div class="panel"><h2>Indicadores — toque para ver os lançamentos</h2><div class="kpis" id="homeKpis"></div></div>
 <div class="panel"><h2>Últimas viagens</h2><div id="recent"></div></div>
-
 <div class="notice">Os dados ficam salvos neste navegador/celular. Faça backups regularmente na aba Backup.</div>
-
 </section>
 
-<section id="trips" class="tab hidden"><div class="panel"><h2>Histórico de viagens</h2>
-
-<div class="grid"><div class="field"><label>Caminhão</label><select id="listTruck"><option value="all">Todos</option><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option></select></div><div class="field"><label>Mês</label><input id="listMonth" type="month"></div></div><div id="tripList"></div>
-
+<section id="trips" class="tab hidden">
+<div class="panel"><h2>Histórico de viagens</h2>
+<div class="grid">
+<div class="field"><label>Caminhão</label><select id="listTruck"><option value="all">Todos</option><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option></select></div>
+<div class="field"><label>Mês</label><input id="listMonth" type="month"></div>
+</div><div id="tripList"></div>
 </div></section>
 
-<section id="new" class="tab hidden"><form id="tripForm" class="panel"><h2>Registrar viagem</h2>
-
+<section id="new" class="tab hidden">
+<form id="tripForm" class="panel"><h2>Registrar viagem</h2>
 <div class="grid">
-
 <div class="field"><label>Caminhão</label><select name="truckId" required><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option></select></div>
-
 <div class="field"><label>Data</label><input name="date" type="date" required></div>
-
 <div class="field"><label>Motorista</label><input name="driver" type="text"></div>
-
 <div class="field"><label>Frete bruto (R$)</label><input name="freight" type="number" step=".01" min="0" required></div>
-
 <div class="field"><label>Origem</label><input name="origin" type="text"></div>
-
 <div class="field"><label>Destino</label><input name="destination" type="text"></div>
-
 <div class="field"><label>Odômetro inicial</label><input name="odoStart" type="number" step="1" min="0"></div>
-
 <div class="field"><label>Odômetro final</label><input name="odoEnd" type="number" step="1" min="0"></div>
-
 <div class="field"><label>Litros gastos na viagem</label><input name="litersUsed" type="number" step=".1" min="0" required></div>
-
 <div class="field"><label>Preço do diesel (R$/L)</label><input name="dieselPrice" type="number" step=".001" min="0" value="5.64" required></div>
-
 <div class="field"><label>Pedágios (R$)</label><input name="tolls" type="number" step=".01" min="0" value="0"></div>
-
 <div class="field"><label>Outras despesas (R$)</label><input name="other" type="number" step=".01" min="0" value="0"></div>
-
 <div class="field"><label>Comissão (%)</label><input name="commissionRate" type="number" step=".1" min="0" value="13"></div>
-
 <div class="field wide"><label>Observações</label><textarea name="notes"></textarea></div>
-
 </div>
-
-<div class="notice" style="margin-top:13px">A média será calculada por: quilômetros rodados ÷ litros gastos. O custo do diesel será litros gastos × preço por litro.</div>
-
+<div class="notice" style="margin-top:13px">A média é calculada por quilômetros rodados ÷ litros gastos. O custo do diesel é litros gastos × preço por litro.</div>
 <div class="actions"><button class="primary" type="submit">Salvar viagem</button><button type="reset">Limpar campos</button></div>
-
 </form></section>
 
-<section id="fixed" class="tab hidden"><div class="panel"><h2>Despesas fixas</h2>
-
+<section id="fixed" class="tab hidden">
+<div class="panel"><h2>Despesas fixas</h2>
 <form id="fixedForm"><div class="grid">
-
 <div class="field"><label>Caminhão</label><select name="truckId"><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option><option value="both">Despesa dos dois</option></select></div>
-
 <div class="field"><label>Descrição</label><input name="description" required placeholder="Ex.: seguro, parcela, rastreador"></div>
-
 <div class="field"><label>Valor mensal (R$)</label><input name="amount" type="number" min="0" step=".01" required></div>
-
 <div class="field"><label>Categoria</label><select name="category"><option>Parcela</option><option>Seguro</option><option>Rastreador</option><option>Manutenção</option><option>Pneus</option><option>Óleo</option><option>Documentos</option><option>Salário</option><option>Outros</option></select></div>
-
 </div><div class="actions"><button class="primary">Adicionar despesa</button></div></form>
-
 <div id="fixedList"></div></div></section>
 
-<section id="report" class="tab hidden"><div class="panel"><h2>Relatório mensal</h2>
+<section id="report" class="tab hidden">
+<div class="panel"><h2>Relatório mensal</h2>
+<div class="grid">
+<div class="field"><label>Mês</label><input id="reportMonth" type="month"></div>
+<div class="field"><label>Caminhão</label><select id="reportTruck"><option value="all">Todos</option><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option></select></div>
+</div><div id="reportContent" style="margin-top:14px"></div>
+</div></section>
 
-<div class="grid"><div class="field"><label>Mês</label><input id="reportMonth" type="month"></div><div class="field"><label>Caminhão</label><select id="reportTruck"><option value="all">Todos</option><option value="iveco">Iveco</option><option value="daf">DAF XF 480</option></select></div></div>
-
-<div id="reportContent" style="margin-top:14px"></div></div></section>
-
-<section id="backup" class="tab hidden"><div class="panel"><h2>Backup e restauração</h2>
-
-<div class="notice">Antes de qualquer alteração no aplicativo, baixe uma cópia dos seus dados. O arquivo inclui viagens e despesas fixas dos dois caminhões.</div>
-
+<section id="backup" class="tab hidden">
+<div class="panel"><h2>Backup e restauração</h2>
+<div class="notice">O backup inclui viagens, despesas fixas e os registros da frota. Faça uma cópia antes de atualizações importantes.</div>
 <div class="actions"><button class="primary" id="exportBtn">Baixar backup JSON</button><label class="btn" for="importFile">Restaurar backup</label><input id="importFile" type="file" accept="application/json" class="hidden"></div>
-
 <div class="muted" id="backupStatus" style="margin-top:12px"></div>
-
 </div></section>
 
 <footer>RHD Transportes • Controle local no seu dispositivo</footer>
-
 </main>
 
+<div id="detailModal" class="modal hidden">
+<div class="modalbox">
+<div class="modalhead"><h2 id="detailTitle">Detalhes</h2><button id="closeDetail">Fechar</button></div>
+<div id="detailBody"></div>
+</div></div>
+
 <script>
-
 "use strict";
-
-const KEY="af_trips_v1", FIXKEY="rhd_fixed_expenses_v1";
-
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-
+const KEY="af_trips_v1",FIXKEY="rhd_fixed_expenses_v1";
+const FLEET_KEYS=["rhd_fuel_v1","rhd_maint_v1","rhd_tires_v1","rhd_tire_events_v1","rhd_docs_v1","rhd_personal_v1"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
-
 const money=v=>num(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-
 const truckName=id=>id==="daf"?"DAF XF 480":id==="iveco"?"Iveco":"Todos";
-
 const monthNow=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
-
-function load(key){try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}}
-
+function load(key){try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function safeFleet(key){return load(key)}
 let trips=load(KEY).map(t=>({...t,truckId:t.truckId||"iveco"}));
-
 let fixed=load(FIXKEY);
-
 function save(){localStorage.setItem(KEY,JSON.stringify(trips));localStorage.setItem(FIXKEY,JSON.stringify(fixed))}
-
 function calc(t){
-
  const km=Math.max(0,num(t.odoEnd)-num(t.odoStart));
-
  const liters=t.litersUsed!=null?num(t.litersUsed):num(t.liters);
-
  const diesel=liters*num(t.dieselPrice||5.64);
-
  const commission=num(t.freight)*num(t.commissionRate??13)/100;
-
- return {km,liters,average:km>0&&liters>0?km/liters:0,diesel,commission,profit:num(t.freight)-diesel-num(t.tolls)-num(t.other)-commission};
-
+ return{km,liters,average:km>0&&liters>0?km/liters:0,diesel,commission,profit:num(t.freight)-diesel-num(t.tolls)-num(t.other)-commission};
 }
-
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function tab(id){$$(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==id));$$("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));render()}
-
 $$("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
-
-function filtered(list,truck,month){return list.filter(t=>(truck==="all"||t.truckId===truck)&&(!month||String(t.date||"").startsWith(month)))}
-
-function kpi(label,value){return `<div class="kpi"><small>${label}</small><strong>${value}</strong></div>`}
-
-function tripCard(t){const c=calc(t);return `<article class="trip"><div class="triptop"><b>${t.origin||"Origem não informada"} → ${t.destination||"Destino não informado"}</b><span class="tag">${truckName(t.truckId)}</span></div><div class="muted">${t.date||""} ${t.driver?"• "+t.driver:""}</div><p>Frete: <b>${money(t.freight)}</b> • ${c.km.toLocaleString("pt-BR")} km • ${c.liters.toLocaleString("pt-BR")} L</p><p>Média: <b>${c.average?c.average.toFixed(2).replace(".",",")+" km/L":"—"}</b> • Diesel: ${money(c.diesel)} • Comissão: ${money(c.commission)}</p><p>Pedágios: ${money(t.tolls)} • Outras despesas: ${money(t.other)} • Resultado da viagem: <b>${money(c.profit)}</b></p>${t.notes?`<div class="muted">${escapeHtml(t.notes)}</div>`:""}<div class="actions"><button class="danger" data-delete="${t.id}">Excluir viagem</button></div></article>`}
-
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
+function filtered(list,truck,month){return list.filter(t=>(truck==="all"||(t.truckId||"iveco")===truck)&&(!month||String(t.date||"").startsWith(month)))}
+function tripCard(t){
+ const c=calc(t);
+ return `<article class="trip"><div class="triptop"><b>${escapeHtml(t.origin||"Origem não informada")} → ${escapeHtml(t.destination||"Destino não informado")}</b><span class="tag">${truckName(t.truckId||"iveco")}</span></div>
+ <div class="muted">${escapeHtml(t.date||"")} ${t.driver?"• "+escapeHtml(t.driver):""}</div>
+ <p>Frete: <b>${money(t.freight)}</b> • ${c.km.toLocaleString("pt-BR")} km • ${c.liters.toLocaleString("pt-BR")} L</p>
+ <p>Média: <b>${c.average?c.average.toFixed(2).replace(".",",")+" km/L":"—"}</b> • Diesel: ${money(c.diesel)} • Comissão: ${money(c.commission)}</p>
+ <p>Pedágios: ${money(t.tolls)} • Outras despesas: ${money(t.other)} • Resultado da viagem: <b>${money(c.profit)}</b></p>
+ ${t.notes?`<div class="muted">${escapeHtml(t.notes)}</div>`:""}
+ <div class="actions"><button class="danger" data-delete="${escapeHtml(t.id)}">Excluir viagem</button></div></article>`;
+}
 function totals(list){return list.reduce((a,t)=>{const c=calc(t);a.freight+=num(t.freight);a.diesel+=c.diesel;a.tolls+=num(t.tolls);a.other+=num(t.other);a.commission+=c.commission;a.profit+=c.profit;a.km+=c.km;a.liters+=c.liters;return a},{freight:0,diesel:0,tolls:0,other:0,commission:0,profit:0,km:0,liters:0})}
-
-function fixedFor(truck,month){return fixed.filter(x=>(x.truckId==="both"||x.truckId===truck||truck==="all")&&(!x.month||x.month===month)).reduce((a,x)=>a+num(x.amount),0)}
-
-function fleetCostsFor(truck,month){
-  const read=k=>{
-    try{return JSON.parse(localStorage.getItem(k)||"[]")}
-    catch(e){return []}
-  };
-  const match=x=>
-    (truck==="all"||x.truck===truck)&&
-    (!month||String(x.date||"").startsWith(month));
-  const maint=read("rhd_maint_v1").filter(match)
-    .reduce((s,x)=>s+num(x.cost),0);
-  const tires=read("rhd_tires_v1").filter(match)
-    .reduce((s,x)=>s+num(x.cost),0);
-  const events=read("rhd_tire_events_v1").filter(match)
-    .reduce((s,x)=>s+num(x.cost),0);
-  return maint+tires+events;
+function fixedList(truck,month){return fixed.filter(x=>(truck==="all"||x.truckId==="both"||x.truckId===truck)&&(!x.month||x.month===month))}
+function fixedFor(truck,month){return fixedList(truck,month).reduce((s,x)=>s+num(x.amount),0)}
+function installmentValue(x){
+ const count=Math.max(1,num(x.installments||x.parcels||1));
+ const part=num(x.installmentAmount||x.monthlyAmount||0);
+ return part>0?part:num(x.cost||x.amount)/count;
 }
-
-function fleetCostsSafe(truck,month){
-  const read=k=>{
-    try{return JSON.parse(localStorage.getItem(k)||"[]")}
-    catch(e){return []}
-  };
-  const maint=read("rhd_maint_v1");
-  const tires=read("rhd_tires_v1");
-  const events=read("rhd_tire_events_v1");
-  const match=x=>(truck==="all"||x.truck===truck)&&
-    (!month||String(x.date||"").startsWith(month));
-  const a=maint.filter(match).reduce((s,x)=>s+num(x.cost),0);
-  const b=tires.filter(match).reduce((s,x)=>s+num(x.cost),0);
-  const c=events.filter(x=>{
-    const tire=tires.find(t=>String(t.id)===String(x.tireId));
-    return tire&&(truck==="all"||tire.truck===truck)&&
-      (!month||String(x.date||"").startsWith(month));
-  }).reduce((s,x)=>s+num(x.cost),0);
-  return a+b+c;
+function fleetMonthly(key,truck,month){
+ const arr=safeFleet(key);
+ return arr.filter(x=>{
+  const tr=x.truck||x.truckId||"";
+  if(truck!=="all"&&tr!==truck)return false;
+  const date=String(x.date||x.due||"");
+  if(!month)return true;
+  const start=String(x.installmentStart||x.firstInstallment||date).slice(0,7);
+  const count=Math.max(1,num(x.installments||x.parcels||1));
+  const endDate=new Date(start+"-01T12:00:00");
+  endDate.setMonth(endDate.getMonth()+count-1);
+  const end=endDate.getFullYear()+"-"+String(endDate.getMonth()+1).padStart(2,"0");
+  return month>=start&&month<=end;
+ }).reduce((s,x)=>s+installmentValue(x),0);
 }
-
-
+function fleetRecords(truck,month){
+ const result=[];
+ const definitions=[
+  ["rhd_maint_v1","Manutenção"],
+  ["rhd_tires_v1","Compra de pneus"],
+  ["rhd_tire_events_v1","Eventos de pneus"]
+ ];
+ definitions.forEach(([key,label])=>load(key).forEach(x=>{
+  const tr=x.truck||x.truckId||(key==="rhd_tire_events_v1"?(load("rhd_tires_v1").find(t=>String(t.id)===String(x.tireId))||{}).truck:"");
+  if(truck!=="all"&&tr!==truck)return;
+  const date=String(x.date||"");
+  const start=String(x.installmentStart||x.firstInstallment||date).slice(0,7);
+  const count=Math.max(1,num(x.installments||x.parcels||1));
+  const endDate=new Date(start+"-01T12:00:00");endDate.setMonth(endDate.getMonth()+count-1);
+  const end=endDate.getFullYear()+"-"+String(endDate.getMonth()+1).padStart(2,"0");
+  if(month&&(month<start||month>end))return;
+  result.push({label,truck:tr,date,description:x.note||x.description||x.type||x.position||label,value:installmentValue(x),total:num(x.cost||x.amount),installments:count});
+ }));
+ return result;
+}
+function fleetCosts(truck,month){return fleetRecords(truck,month).reduce((s,x)=>s+x.value,0)}
+function kpi(label,value,key){return `<div class="kpi"><button type="button" data-detail="${key}"><small>${label} · ver detalhes</small><strong>${value}</strong></button></div>`}
+function detail(title,items){
+ $("#detailTitle").textContent=title;
+ $("#detailBody").innerHTML=items.length?items.map(x=>`<div class="trip"><b>${escapeHtml(x.title)}</b><p>${escapeHtml(x.subtitle||"")}</p><b>${money(x.value)}</b></div>`).join(""):'<p class="muted">Nenhum lançamento encontrado neste período.</p>';
+ $("#detailModal").classList.remove("hidden");
+}
+$("#closeDetail").onclick=()=>$("#detailModal").classList.add("hidden");
+$("#detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")$("#detailModal").classList.add("hidden")});
+function detailItems(key,truck,month,list,a,fx,fc){
+ if(key==="freight")return list.map(t=>({title:(t.origin||"Origem")+" → "+(t.destination||"Destino"),subtitle:t.date+" • "+truckName(t.truckId||"iveco"),value:num(t.freight)}));
+ if(key==="diesel")return list.map(t=>({title:(t.origin||"Origem")+" → "+(t.destination||"Destino"),subtitle:t.date+" • "+calc(t).liters+" L",value:calc(t).diesel}));
+ if(key==="commission")return list.map(t=>({title:"Comissão — "+(t.driver||"Motorista"),subtitle:t.date+" • "+(t.origin||"")+" → "+(t.destination||""),value:calc(t).commission}));
+ if(key==="tolls")return list.filter(t=>num(t.tolls)>0).map(t=>({title:"Pedágio — "+(t.origin||"")+" → "+(t.destination||""),subtitle:t.date,value:num(t.tolls)}));
+ if(key==="other")return list.filter(t=>num(t.other)>0).map(t=>({title:"Outras despesas — "+(t.origin||"")+" → "+(t.destination||""),subtitle:t.date,value:num(t.other)}));
+ if(key==="fixed")return fixedList(truck,month).map(x=>({title:x.description,subtitle:x.category+" • "+truckName(x.truckId),value:num(x.amount)}));
+ if(key==="fleet")return fleetRecords(truck,month).map(x=>({title:x.label+" — "+x.description,subtitle:x.date+" • "+truckName(x.truck)+" • "+x.installments+" parcela(s)",value:x.value}));
+ if(key==="result")return [{title:"Resultado das viagens",subtitle:"Fretes menos diesel, pedágios, outras despesas e comissão",value:a.profit},{title:"Despesas fixas",subtitle:"Total do período",value:-fx},{title:"Manutenção e pneus",subtitle:"Parcelas consideradas no mês",value:-fc}];
+ return[];
+}
 function renderHome(){
- const truck=$("#homeTruck").value;
- const month=$("#homeMonth").value;
- const list=filtered(trips,truck,month);
- const a=totals(list);
- const fx=fixedFor(truck,month);
- const fc=fleetCostsSafe(truck,month);
+ const truck=$("#homeTruck").value,month=$("#homeMonth").value;
+ const list=filtered(trips,truck,month),a=totals(list),fx=fixedFor(truck,month),fc=fleetCosts(truck,month);
  $("#homeKpis").innerHTML=
- kpi("Fretes brutos",money(a.freight))+
- kpi("Custos de diesel",money(a.diesel))+
- kpi("Comissões",money(a.commission))+
- kpi("Despesas fixas",money(fx))+
- kpi("Manutenção e pneus",money(fc))+
- kpi("Resultado após despesas",money(a.profit-fx-fc));
- $("#recent").innerHTML=[...list]
- .sort((a,b)=>(b.date||"").localeCompare(a.date||""))
- .slice(0,5).map(tripCard).join("")||
- '<p class="muted">Nenhuma viagem neste período.</p>';
+ kpi("Fretes brutos",money(a.freight),"freight")+
+ kpi("Custos de diesel",money(a.diesel),"diesel")+
+ kpi("Pedágios",money(a.tolls),"tolls")+
+ kpi("Comissões",money(a.commission),"commission")+
+ kpi("Despesas fixas",money(fx),"fixed")+
+ kpi("Manutenção e pneus",money(fc),"fleet")+
+ kpi("Resultado após despesas",money(a.profit-fx-fc),"result")+
+ kpi("Quilômetros rodados",a.km.toLocaleString("pt-BR")+" km","km")+
+ kpi("Litros consumidos",a.liters.toLocaleString("pt-BR")+" L","liters");
+ $("#recent").innerHTML=[...list].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map(tripCard).join("")||'<p class="muted">Nenhuma viagem neste período.</p>';
+ $("#homeKpis").querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>{
+  const key=b.dataset.detail;
+  let items=detailItems(key,truck,month,list,a,fx,fc);
+  if(key==="km")items=list.map(t=>({title:(t.origin||"")+" → "+(t.destination||""),subtitle:t.date,value:calc(t).km}));
+  if(key==="liters")items=list.map(t=>({title:(t.origin||"")+" → "+(t.destination||""),subtitle:t.date,value:calc(t).liters}));
+  detail(b.querySelector("small").textContent.split(" · ")[0],items);
+ }));
 }
-
-
-function renderTrips(){let l=filtered(trips,$("#listTruck").value,$("#listMonth").value).sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("#tripList").innerHTML=l.map(tripCard).join("")||'<p class="muted">Nenhuma viagem encontrada.</p>'}
-
-function renderFixed(){$("#fixedList").innerHTML=fixed.map((x,i)=>`<div class="trip"><b>${escapeHtml(x.description)}</b> • ${truckName(x.truckId)}<p>${x.category} — ${money(x.amount)}/mês</p><button class="danger" data-fixed-delete="${i}">Excluir</button></div>`).join("")||'<p class="muted">Nenhuma despesa fixa cadastrada.</p>'}
-
-
+function renderTrips(){
+ const l=filtered(trips,$("#listTruck").value,$("#listMonth").value).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("#tripList").innerHTML=l.map(tripCard).join("")||'<p class="muted">Nenhuma viagem encontrada.</p>';
+}
+function renderFixed(){
+ $("#fixedList").innerHTML=fixed.map((x,i)=>`<div class="trip"><b>${escapeHtml(x.description)}</b> • ${truckName(x.truckId)}<p>${escapeHtml(x.category)} — ${money(x.amount)}/mês</p><button class="danger" data-fixed-delete="${i}">Excluir</button></div>`).join("")||'<p class="muted">Nenhuma despesa fixa cadastrada.</p>';
+}
 function renderReport(){
- const truck=$("#reportTruck").value;
- const month=$("#reportMonth").value;
- const l=filtered(trips,truck,month);
- const a=totals(l);
- const fx=fixedFor(truck,month);
- const fc=fleetCostsSafe(truck,month);
- $("#reportContent").innerHTML=
- `<div class="kpis">
- ${kpi("Faturamento",money(a.freight))}
- ${kpi("Diesel",money(a.diesel))}
- ${kpi("Pedágios",money(a.tolls))}
- ${kpi("Outras despesas",money(a.other))}
- ${kpi("Comissões",money(a.commission))}
- ${kpi("Despesas fixas",money(fx))}
- ${kpi("Manutenção e pneus",money(fc))}
- ${kpi("Quilômetros",a.km.toLocaleString("pt-BR"))}
- ${kpi("Litros gastos",a.liters.toLocaleString("pt-BR"))}
- ${kpi("Média geral",a.liters&&a.km?(a.km/a.liters).toFixed(2).replace(".",",")+" km/L":"—")}
- ${kpi("Resultado estimado",money(a.profit-fx-fc))}
- </div>
- <p class="muted">Resultado estimado = fretes − diesel − pedágios − outras despesas − comissão − despesas fixas − manutenção e pneus.</p>
- <h3>Viagens do período</h3>
- ${l.map(tripCard).join("")||'<p class="muted">Sem viagens neste mês.</p>'}`;
+ const truck=$("#reportTruck").value,month=$("#reportMonth").value;
+ const l=filtered(trips,truck,month),a=totals(l),fx=fixedFor(truck,month),fc=fleetCosts(truck,month);
+ $("#reportContent").innerHTML=`<div class="kpis">
+ ${kpi("Faturamento",money(a.freight),"freight")}
+ ${kpi("Diesel",money(a.diesel),"diesel")}
+ ${kpi("Pedágios",money(a.tolls),"tolls")}
+ ${kpi("Outras despesas",money(a.other),"other")}
+ ${kpi("Comissões",money(a.commission),"commission")}
+ ${kpi("Despesas fixas",money(fx),"fixed")}
+ ${kpi("Manutenção e pneus",money(fc),"fleet")}
+ ${kpi("Quilômetros",a.km.toLocaleString("pt-BR")+" km","km")}
+ ${kpi("Litros gastos",a.liters.toLocaleString("pt-BR")+" L","liters")}
+ ${kpi("Média geral",a.liters&&a.km?(a.km/a.liters).toFixed(2).replace(".",",")+" km/L":"—","average")}
+ ${kpi("Resultado estimado",money(a.profit-fx-fc),"result")}
+ </div><p class="muted">Resultado estimado = fretes − diesel − pedágios − outras despesas − comissão − despesas fixas − parcelas de manutenção e pneus registradas.</p><h3>Viagens do período</h3>${l.map(tripCard).join("")||'<p class="muted">Sem viagens neste mês.</p>'}`;
+ $("#reportContent").querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>{
+  const key=b.dataset.detail;let items=detailItems(key,truck,month,l,a,fx,fc);
+  if(key==="km")items=l.map(t=>({title:(t.origin||"")+" → "+(t.destination||""),subtitle:t.date,value:calc(t).km}));
+  if(key==="liters")items=l.map(t=>({title:(t.origin||"")+" → "+(t.destination||""),subtitle:t.date,value:calc(t).liters}));
+  if(key==="average")items=[{title:"Média geral do período",subtitle:"Quilômetros totais ÷ litros totais",value:a.liters?a.km/a.liters:0}];
+  detail(b.querySelector("small").textContent.split(" · ")[0],items);
+ }));
 }
-
 function render(){renderHome();renderTrips();renderFixed();renderReport()}
-
 ["homeMonth","homeTruck","listTruck","listMonth","reportMonth","reportTruck"].forEach(id=>$("#"+id).addEventListener("change",render));
-
 $("#homeMonth").value=$("#listMonth").value=$("#reportMonth").value=monthNow();
-
-$("#tripForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget),t=Object.fromEntries(f.entries());t.id=String(Date.now());["freight","odoStart","odoEnd","litersUsed","dieselPrice","tolls","other","commissionRate"].forEach(k=>t[k]=num(t[k]));trips.push(t);save();e.currentTarget.reset();e.currentTarget.elements.dieselPrice.value="5.64";e.currentTarget.elements.commissionRate.value="13";alert("Viagem salva! Média: "+(calc(t).average?calc(t).average.toFixed(2).replace(".",",")+" km/L":"não calculada — confira odômetros e litros") );tab("trips")});
-
-$("#fixedForm").addEventListener("submit",e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.currentTarget).entries());f.amount=num(f.amount);fixed.push(f);save();e.currentTarget.reset();renderFixed();alert("Despesa fixa cadastrada.")});
-
-document.addEventListener("click",e=>{const d=e.target.dataset.delete;if(d){if(confirm("Excluir esta viagem?")){trips=trips.filter(t=>String(t.id)!==d);save();render()}}const fd=e.target.dataset.fixedDelete;if(fd!==undefined){if(confirm("Excluir esta despesa fixa?")){fixed.splice(Number(fd),1);save();renderFixed()}}});
-
-$("#exportBtn").addEventListener("click",()=>{const data={app:"RHD Transportes",exportedAt:new Date().toISOString(),trips,fixed};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-rhd-transportes-"+monthNow()+".json";a.click();URL.revokeObjectURL(a.href);$("#backupStatus").textContent="Backup gerado. Guarde o arquivo em local seguro."});
-
-$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.trips)||!Array.isArray(d.fixed))throw Error("Formato inválido");if(!confirm("Restaurar este backup? Os dados atuais serão combinados com os do arquivo, sem apagar viagens existentes."))return;const ids=new Set(trips.map(t=>String(t.id)));d.trips.forEach(t=>{if(!ids.has(String(t.id)))trips.push({...t,truckId:t.truckId||"iveco"})});fixed.push(...d.fixed);save();render();$("#backupStatus").textContent="Backup restaurado e combinado com os dados atuais."}catch(err){alert("Não foi possível ler esse backup.")}e.target.value=""});
-
+$("#tripForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget),t=Object.fromEntries(f.entries());
+ t.id=String(Date.now());["freight","odoStart","odoEnd","litersUsed","dieselPrice","tolls","other","commissionRate"].forEach(k=>t[k]=num(t[k]));
+ trips.push(t);save();e.currentTarget.reset();e.currentTarget.elements.dieselPrice.value="5.64";e.currentTarget.elements.commissionRate.value="13";
+ alert("Viagem salva! Média: "+(calc(t).average?calc(t).average.toFixed(2).replace(".",",")+" km/L":"não calculada — confira odômetros e litros"));tab("trips");
+});
+$("#fixedForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.currentTarget).entries());f.amount=num(f.amount);fixed.push(f);save();e.currentTarget.reset();renderFixed();alert("Despesa fixa cadastrada.");
+});
+document.addEventListener("click",e=>{
+ const d=e.target.closest("[data-delete]");
+ if(d&&confirm("Excluir esta viagem?")){trips=trips.filter(t=>String(t.id)!==d.dataset.delete);save();render()}
+ const fd=e.target.closest("[data-fixed-delete]");
+ if(fd&&confirm("Excluir esta despesa fixa?")){fixed.splice(Number(fd.dataset.fixedDelete),1);save();render()}
+});
+$("#exportBtn").addEventListener("click",()=>{
+ const data={app:"RHD Transportes",exportedAt:new Date().toISOString(),trips,fixed,fleet:{}};
+ FLEET_KEYS.forEach(k=>data.fleet[k]=localStorage.getItem(k));
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-rhd-transportes-"+monthNow()+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ $("#backupStatus").textContent="Backup gerado. Guarde o arquivo em local seguro.";
+});
+$("#importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const d=JSON.parse(await file.text());
+  if(!Array.isArray(d.trips)||!Array.isArray(d.fixed))throw Error("Formato inválido");
+  if(!confirm("Combinar este backup com os dados atuais? Os registros existentes não serão apagados."))return;
+  const ids=new Set(trips.map(t=>String(t.id)));
+  d.trips.forEach(t=>{if(!ids.has(String(t.id)))trips.push({...t,truckId:t.truckId||"iveco"})});
+  const fixedKeys=new Set(fixed.map(x=>JSON.stringify(x)));
+  d.fixed.forEach(x=>{if(!fixedKeys.has(JSON.stringify(x)))fixed.push(x)});
+  save();
+  if(d.fleet&&typeof d.fleet==="object")FLEET_KEYS.forEach(k=>{if(!localStorage.getItem(k)&&typeof d.fleet[k]==="string")localStorage.setItem(k,d.fleet[k])});
+  render();$("#backupStatus").textContent="Backup combinado. Dados antigos preservados.";
+ }catch(err){alert("Não foi possível ler esse backup.")}
+ e.target.value="";
+});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-
 save();render();
-
 </script>
-
-</body></html>
+</body>
+</html>
