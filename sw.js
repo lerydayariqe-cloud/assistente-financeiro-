@@ -1,5 +1,6 @@
-const CACHE="rhd-financeiro-v3";
-const FILES=["./","./index.html","./manifest.json","./icon.svg"];
+
+const CACHE="rhd-financeiro-v4";
+const FILES=["./","./index.html","./frota.html","./manifest.json","./icon.svg"];
 
 self.addEventListener("install",e=>
   e.waitUntil(
@@ -21,7 +22,6 @@ self.addEventListener("activate",e=>
 
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET")return;
-
   e.respondWith(
     fetch(e.request)
       .then(r=>{
